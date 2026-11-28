@@ -1,0 +1,68 @@
+{
+  "name": "shared-cable-detour",
+  "description": "A-B-C-Z is the cheap primary. A-D-E-Z is the cheap router-disjoint standby, but B-C and D-E both ride cable C_SHARED (span SPAN_SHARED), so one cut takes both down. A-F-G-E-Z is a longer standby that is truly failure-disjoint; A-H-J-Z is a second, even longer detour.",
+  "routers": [
+    {"id": "A", "note": "source / HQ"},
+    {"id": "B", "note": ""},
+    {"id": "C", "note": ""},
+    {"id": "Z", "note": "destination / DC"},
+    {"id": "D", "note": ""},
+    {"id": "E", "note": ""},
+    {"id": "F", "note": ""},
+    {"id": "G", "note": ""},
+    {"id": "H", "note": ""},
+    {"id": "J", "note": ""}
+  ],
+  "cables": [
+    {"id": "C_AB", "span": "SPAN_AB", "medium": "trench"},
+    {"id": "C_BC", "span": "SPAN_BC", "medium": "trench"},
+    {"id": "C_CZ", "span": "SPAN_CZ", "medium": "trench"},
+    {"id": "C_AD", "span": "SPAN_AD", "medium": "trench"},
+    {"id": "C_DE", "span": "SPAN_DE", "medium": "trench"},
+    {"id": "C_EZ", "span": "SPAN_EZ", "medium": "trench"},
+    {"id": "C_AF", "span": "SPAN_AF", "medium": "aerial"},
+    {"id": "C_FG", "span": "SPAN_FG", "medium": "aerial"},
+    {"id": "C_GE", "span": "SPAN_GE", "medium": "trench"},
+    {"id": "C_AH", "span": "SPAN_AH", "medium": "submarine"},
+    {"id": "C_HJ", "span": "SPAN_HJ", "medium": "submarine"},
+    {"id": "C_JZ", "span": "SPAN_JZ", "medium": "trench"},
+    {"id": "C_SHARED", "span": "SPAN_SHARED", "medium": "duct", "note": "one conduit feeding both the B-C and D-E sections"}
+  ],
+  "links": [
+    {"id": "L_AB", "src": "A", "dst": "B", "capacity": 10, "cost": 1, "cables": ["C_AB"]},
+    {"id": "L_BA", "src": "B", "dst": "A", "capacity": 10, "cost": 1, "cables": ["C_AB"]},
+
+    {"id": "L_BC", "src": "B", "dst": "C", "capacity": 10, "cost": 1, "cables": ["C_BC", "C_SHARED"]},
+    {"id": "L_CB", "src": "C", "dst": "B", "capacity": 10, "cost": 1, "cables": ["C_BC", "C_SHARED"]},
+
+    {"id": "L_CZ", "src": "C", "dst": "Z", "capacity": 10, "cost": 1, "cables": ["C_CZ"]},
+    {"id": "L_ZC", "src": "Z", "dst": "C", "capacity": 10, "cost": 1, "cables": ["C_CZ"]},
+
+    {"id": "L_AD", "src": "A", "dst": "D", "capacity": 10, "cost": 2, "cables": ["C_AD"]},
+    {"id": "L_DA", "src": "D", "dst": "A", "capacity": 10, "cost": 2, "cables": ["C_AD"]},
+
+    {"id": "L_DE", "src": "D", "dst": "E", "capacity": 10, "cost": 2, "cables": ["C_DE", "C_SHARED"]},
+    {"id": "L_ED", "src": "E", "dst": "D", "capacity": 10, "cost": 2, "cables": ["C_DE", "C_SHARED"]},
+
+    {"id": "L_EZ", "src": "E", "dst": "Z", "capacity": 10, "cost": 2, "cables": ["C_EZ"]},
+    {"id": "L_ZE", "src": "Z", "dst": "E", "capacity": 10, "cost": 2, "cables": ["C_EZ"]},
+
+    {"id": "L_AF", "src": "A", "dst": "F", "capacity": 10, "cost": 6, "cables": ["C_AF"]},
+    {"id": "L_FA", "src": "F", "dst": "A", "capacity": 10, "cost": 6, "cables": ["C_AF"]},
+
+    {"id": "L_FG", "src": "F", "dst": "G", "capacity": 10, "cost": 6, "cables": ["C_FG"]},
+    {"id": "L_GF", "src": "G", "dst": "F", "capacity": 10, "cost": 6, "cables": ["C_FG"]},
+
+    {"id": "L_GE", "src": "G", "dst": "E", "capacity": 10, "cost": 2, "cables": ["C_GE"]},
+    {"id": "L_EG", "src": "E", "dst": "G", "capacity": 10, "cost": 2, "cables": ["C_GE"]},
+
+    {"id": "L_AH", "src": "A", "dst": "H", "capacity": 10, "cost": 9, "cables": ["C_AH"]},
+    {"id": "L_HA", "src": "H", "dst": "A", "capacity": 10, "cost": 9, "cables": ["C_AH"]},
+
+    {"id": "L_HJ", "src": "H", "dst": "J", "capacity": 10, "cost": 9, "cables": ["C_HJ"]},
+    {"id": "L_JH", "src": "J", "dst": "H", "capacity": 10, "cost": 9, "cables": ["C_HJ"]},
+
+    {"id": "L_JZ", "src": "J", "dst": "Z", "capacity": 10, "cost": 3, "cables": ["C_JZ"]},
+    {"id": "L_ZJ", "src": "Z", "dst": "J", "capacity": 10, "cost": 3, "cables": ["C_JZ"]}
+  ]
+}

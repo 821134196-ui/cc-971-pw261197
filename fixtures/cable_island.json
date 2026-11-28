@@ -1,0 +1,28 @@
+{
+  "name": "cable-island",
+  "description": "Only two A-to-Z routes exist and they share cable C_SHARED. Router-level protection is achievable; physical failure protection is not, because any cable cut kills both.",
+  "routers": ["A", "B", "C", "Z", "D", "E"],
+  "cables": [
+    {"id": "C_AB", "span": "SPAN_AB"},
+    {"id": "C_BC", "span": "SPAN_BC"},
+    {"id": "C_CZ", "span": "SPAN_CZ"},
+    {"id": "C_AD", "span": "SPAN_AD"},
+    {"id": "C_DE", "span": "SPAN_DE"},
+    {"id": "C_EZ", "span": "SPAN_EZ"},
+    {"id": "C_SHARED", "span": "SPAN_SHARED", "note": "common duct"}
+  ],
+  "links": [
+    {"id": "L_AB", "src": "A", "dst": "B", "capacity": 10, "cost": 1, "cables": ["C_AB"]},
+    {"id": "L_BA", "src": "B", "dst": "A", "capacity": 10, "cost": 1, "cables": ["C_AB"]},
+    {"id": "L_BC", "src": "B", "dst": "C", "capacity": 10, "cost": 1, "cables": ["C_BC", "C_SHARED"]},
+    {"id": "L_CB", "src": "C", "dst": "B", "capacity": 10, "cost": 1, "cables": ["C_BC", "C_SHARED"]},
+    {"id": "L_CZ", "src": "C", "dst": "Z", "capacity": 10, "cost": 1, "cables": ["C_CZ"]},
+    {"id": "L_ZC", "src": "Z", "dst": "C", "capacity": 10, "cost": 1, "cables": ["C_CZ"]},
+    {"id": "L_AD", "src": "A", "dst": "D", "capacity": 10, "cost": 2, "cables": ["C_AD"]},
+    {"id": "L_DA", "src": "D", "dst": "A", "capacity": 10, "cost": 2, "cables": ["C_AD"]},
+    {"id": "L_DE", "src": "D", "dst": "E", "capacity": 10, "cost": 2, "cables": ["C_DE", "C_SHARED"]},
+    {"id": "L_ED", "src": "E", "dst": "D", "capacity": 10, "cost": 2, "cables": ["C_DE", "C_SHARED"]},
+    {"id": "L_EZ", "src": "E", "dst": "Z", "capacity": 10, "cost": 2, "cables": ["C_EZ"]},
+    {"id": "L_ZE", "src": "Z", "dst": "E", "capacity": 10, "cost": 2, "cables": ["C_EZ"]}
+  ]
+}
